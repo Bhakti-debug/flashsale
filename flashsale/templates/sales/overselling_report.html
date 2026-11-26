@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block title %}Overselling Report{% endblock %}
+{% block content %}
+
+<div class="max-w-4xl mx-auto py-10">
+
+    <div class="flex items-center gap-4 mb-8">
+        <div class="text-5xl">⚡</div>
+        <div>
+            <h1 class="bebas text-4xl text-white tracking-wide">
+                OVERSELLING VERIFICATION REPORT
+            </h1>
+            <p class="text-gray-400 text-sm mt-1">
+                PostgreSQL select_for_update() &nbsp;|&nbsp; Atomic Locking
+            </p>
+        </div>
+    </div>
+
+    <!-- Banner -->
+    {% if overall_pass %}
+    <div class="bg-green-500/10 border border-green-500/30 rounded-2xl p-6 mb-8 flex items-center gap-5">
+        <div class="text-5xl">✅</div>
+        <div>
+            <div class="bebas text-2xl tracking-wide text-green-400">ZERO OVERSELLING — ATOMIC LOCKING VERIFIED</div>
+            <div class="text-gray-400 text-sm mt-1">All products: remaining_stock + orders = total_stock</div>
+        </div>
+    </div>
+    {% else %}
+    <div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-6 mb-8 flex items-center gap-5">
+        <div class="text-5xl">❌</div>
+        <div>
+            <div class="bebas text-2xl tracking-wide text-red-400">OVERSELLING DETECTED!</div>
+            <div class="text-gray-400 text-sm mt-1">Stock inconsistency found!</div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Stats -->
+    <div class="grid grid-cols-4 gap-4 mb-8">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
+            <div class="bebas text-5xl text-red-400">{{ products_tested }}</div>
+            <div class="text-gray-400 text-xs uppercase tracking-wider mt-2">Products Tested</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
+            <div class="bebas text-5xl text-green-400">{{ passed }}</div>
+            <div class="text-gray-400 text-xs uppercase tracking-wider mt-2">Passed</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
+            <div class="bebas text-5xl text-red-400">{{ failed }}</div>
+            <div class="text-gray-400 text-xs uppercase tracking-wider mt-2">Failed</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
+            <div class="bebas text-5xl text-blue-400">{{ total_orders }}</div>
+            <div class="text-gray-400 text-xs uppercase tracking-wider mt-2">Total Orders</div>
+        </div>
+    </div>
+
+    <!-- Formula -->
+    <div class="bg-white/5 border-l-4 border-blue-400 rounded-xl p-4 mb-6 font-mono text-blue-300 text-sm">
+        <span class="text-gray-500 text-xs uppercase tracking-wider block mb-1 font-sans">Verification Formula</span>
+        remaining_stock + confirmed_orders = total_stock
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white/5 border border-white/10 rounded-2xl overflow-hidden mb-8">
+        <div class="px-6 py-4 border-b border-white/10 font-semibold text-white">
+            📊 Product-wise Stock Verification
+        </div>
+        <table class="w-full">
+            <thead class="bg-white/5">
+                <tr>
+                    <th class="px-4 py-3 text-left text-xs text-gray-400 uppercase tracking-wider">Product</th>
+                    <th class="px-4 py-3 text-left text-xs text-gray-400 uppercase tracking-wider">Total Stock</th>
+                    <th class="px-4 py-3 text-left text-xs text-gray-400 uppercase tracking-wider">Remaining</th>
+                    <th class="px-4 py-3 text-left text-xs text-gray-400 uppercase tracking-wider">Orders</th>
+                    <th class="px-4 py-3 text-left text-xs text-gray-400 uppercase tracking-wider">Sum</th>
+                    <th class="px-4 py-3 text-left text-xs text-gray-400 uppercase tracking-wider">Oversold?</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in results %}
+                <tr class="border-t border-white/10 hover:bg-white/5">
+                    <td class="px-4 py-3 text-white">{{ r.product }}</td>
+                    <td class="px-4 py-3 text-gray-300">{{ r.total }}</td>
+                    <td class="px-4 py-3 text-gray-300">{{ r.remaining }}</td>
+                    <td class="px-4 py-3 text-gray-300">{{ r.orders }}</td>
+                    {% if r.status == 'PASS' %}
+                        <td class="px-4 py-3 text-green-400 font-bold">{{ r.sum }} ✅</td>
+                        <td class="px-4 py-3 text-green-400 font-bold">NO ✅</td>
+                    {% else %}
+                        <td class="px-4 py-3 text-red-400 font-bold">{{ r.sum }} ❌</td>
+                        <td class="px-4 py-3 text-red-400 font-bold">YES ❌</td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center text-gray-500 text-xs border-t border-white/10 pt-4">
+        Flash Sale Engine &nbsp;|&nbsp; Bhakti Agrawal &nbsp;|&nbsp; Atomic Locking with PostgreSQL select_for_update()
+    </div>
+
+</div>
+{% endblock %}

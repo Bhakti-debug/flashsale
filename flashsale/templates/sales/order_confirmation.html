@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Confirmed!{% endblock %}
+
+{% block content %}
+
+<div class="max-w-lg mx-auto text-center py-16">
+
+    <div class="text-8xl mb-6">🎉</div>
+
+    <h1 class="bebas text-6xl text-white mb-4">Order Confirmed!</h1>
+
+    <div class="bg-white/5 border border-white/10 rounded-2xl p-8 mb-8 text-left">
+        <div class="space-y-4">
+            <div class="flex justify-between">
+                <span class="text-gray-400">Order ID</span>
+                <span class="text-white font-bold">#{{ order.id }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-400">Product</span>
+                <span class="text-white font-bold">
+                    {{ order.flash_sale.product.name }}
+                </span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-400">Amount Paid</span>
+                <span class="text-red-400 font-bold text-xl">
+                    ₹{{ order.total_price }}
+                </span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-400">Status</span>
+                <span class="text-green-400 font-bold">✅ Confirmed</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex gap-4 justify-center">
+        <a href="{% url 'my_orders' %}"
+           class="bg-white/10 hover:bg-white/20 text-white px-6 py-3 
+                  rounded-xl font-semibold transition">
+            View All Orders
+        </a>
+        <a href="{% url 'home' %}"
+           class="buy-btn text-white px-6 py-3 rounded-xl font-semibold">
+            Continue Shopping
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

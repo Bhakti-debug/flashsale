@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+
+<h1 class="text-4xl font-bold text-white mb-8">My Orders</h1>
+
+{% if orders %}
+    <div class="space-y-4">
+        {% for order in orders %}
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 
+                    flex justify-between items-center">
+            <div>
+                <p class="text-white font-bold text-lg">
+                    {{ order.flash_sale.product.name }}
+                </p>
+                <p class="text-gray-400 text-sm mt-1">
+                    Order #{{ order.id }} • {{ order.created_at|date:"d M Y, H:i" }}
+                </p>
+            </div>
+            <div class="text-right">
+                <p class="text-red-400 font-bold text-xl">
+                    ₹{{ order.total_price }}
+                </p>
+                {% if order.status == 'confirmed' %}
+                    <span class="text-green-400 text-sm">✅ Confirmed</span>
+                {% elif order.status == 'pending' %}
+                    <span class="text-orange-400 text-sm">⏳ Pending</span>
+                {% else %}
+                    <span class="text-red-400 text-sm">❌ Failed</span>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+{% else %}
+    <div class="text-center py-24">
+        <div class="text-8xl mb-6">📦</div>
+        <h2 class="text-3xl font-bold text-white mb-3">No Orders Yet</h2>
+        <p class="text-gray-400 mb-8">Browse our flash sales and grab a deal!</p>
+        <a href="{% url 'home' %}" 
+           class="buy-btn text-white px-8 py-3 rounded-xl font-bold inline-block">
+            Browse Sales →
+        </a>
+    </div>
+{% endif %}
+
+{% endblock %}

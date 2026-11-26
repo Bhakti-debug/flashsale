@@ -1,0 +1,38 @@
+{
+  "same_user_repeat_purchase": {
+    "concurrency": 20,
+    "user_id": 1,
+    "summary": {
+      "initial_stock": 10,
+      "concurrency": 20,
+      "successful_orders_http": 1,
+      "db_orders_created": 1,
+      "rejected_requests_http": 19,
+      "unauthorized_http_401": 0,
+      "throttled_http_429": 0,
+      "server_error_http_500": 0,
+      "connection_errors": 0,
+      "final_stock_db": 9,
+      "oversold_count": 0,
+      "stock_went_negative": false
+    }
+  },
+  "purchase_at_zero_stock": {
+    "concurrency": 20,
+    "initial_stock": 0,
+    "summary": {
+      "initial_stock": 0,
+      "concurrency": 20,
+      "successful_orders_http": 0,
+      "db_orders_created": 0,
+      "rejected_requests_http": 20,
+      "unauthorized_http_401": 0,
+      "throttled_http_429": 0,
+      "server_error_http_500": 0,
+      "connection_errors": 0,
+      "final_stock_db": 0,
+      "oversold_count": 0,
+      "stock_went_negative": false
+    }
+  }
+}

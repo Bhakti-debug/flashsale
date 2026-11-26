@@ -1,0 +1,32 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment files and credentials
+.env
+.env.local
+.env.*.local
+
+# SQLite database (committed by mistake earlier; to be scrubbed from git)
+*.sqlite3
+db.sqlite3
+
+# Django static & media
+media/
+staticfiles/
+
+# Test & coverage outputs
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Benchmark user tokens (never commit auth tokens)
+evals/eval_users.json
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store

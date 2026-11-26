@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="text-center py-12">
+    <h1 class="bebas text-7xl text-white tracking-wider mb-2">
+        Flash Sale Engine
+    </h1>
+    
+</div>
+
+{% if active_sales %}
+
+<!-- Live Badge -->
+<div class="flex items-center gap-3 mb-8">
+    <div class="live-badge w-3 h-3 bg-red-500 rounded-full"></div>
+    <h2 class="text-2xl font-bold text-white">Live Sales</h2>
+    <span class="bg-red-500/20 text-red-400 text-sm px-3 py-1 rounded-full border border-red-500/30">
+        {{ active_sales|length }} Active
+    </span>
+</div>
+
+<!-- Sales Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for sale in active_sales %}
+    <div class="card-glow bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+
+        <!-- Product Header -->
+        <div class="p-6 border-b border-white/10">
+            <div class="flex justify-between items-start mb-3">
+                <h3 class="text-xl font-bold text-white">
+                    {{ sale.product.name }}
+                </h3>
+                <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-lg">
+                    {{ sale.discount_percentage }}% OFF
+                </span>
+            </div>
+
+            <!-- Price -->
+            <div class="flex items-baseline gap-3">
+                <span class="text-3xl font-bold text-red-400">
+                    ₹{{ sale.sale_price }}
+                </span>
+                <span class="text-gray-500 line-through text-lg">
+                    ₹{{ sale.product.original_price }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Stock & Timer -->
+        <div class="p-6">
+
+            <!-- Stock Progress Bar -->
+            <div class="mb-4">
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-gray-400">Stock Remaining</span>
+                    <span class="text-white font-semibold">
+                        {{ sale.remaining_stock }} / {{ sale.total_stock }}
+                    </span>
+                </div>
+                <div class="w-full bg-white/10 rounded-full h-2">
+                    <div class="progress-bar h-2 rounded-full"
+                         style="width: {{ sale.stock_percentage }}%">
+                    </div>
+                </div>
+                {% if sale.remaining_stock <= 10 %}
+                    <p class="text-orange-400 text-xs mt-1">
+                        ⚠️ Almost gone!
+                    </p>
+                {% endif %}
+            </div>
+
+            <!-- Countdown Timer -->
+            <div class="mb-6">
+                <p class="text-gray-500 text-xs mb-2">ENDS IN</p>
+                <div data-endtime="{{ sale.end_time|date:'c' }}"></div>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="{% url 'sale_detail' sale.id %}"
+               class="block w-full buy-btn text-white text-center py-3 rounded-xl font-bold text-lg">
+                View Deal →
+            </a>
+
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% else %}
+<div class="text-center py-24">
+    <div class="text-8xl mb-6">⏰</div>
+    <h2 class="text-3xl font-bold text-white mb-3">No Active Sales</h2>
+    <p class="text-gray-400">Check back soon for lightning deals!</p>
+</div>
+{% endif %}
+
+{% endblock %}

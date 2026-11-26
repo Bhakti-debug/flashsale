@@ -1,0 +1,17 @@
+# Core Framework
+Django==6.0.2
+djangorestframework==3.16.1
+djangorestframework_simplejwt==5.5.1
+
+# Database Driver
+psycopg2-binary==2.9.10
+
+# Caching & Background Tasks
+django-redis==6.0.0
+redis==7.3.0
+celery==5.6.2
+
+# Testing & Load Benchmarking
+locust==2.43.3
+requests==2.34.2
+httpx==0.28.1
